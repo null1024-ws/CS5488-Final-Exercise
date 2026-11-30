@@ -180,21 +180,6 @@
   .allgood{font-size:15px;color:var(--brand);font-weight:500}
   .sum-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
 
-  details.sheet{margin-top:16px;background:var(--ivory);border:1px solid var(--border);border-radius:8px}
-  details.sheet summary{cursor:pointer;padding:16px 18px;font-size:16px;font-weight:500;color:var(--dark-warm);
-       list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px}
-  details.sheet summary::-webkit-details-marker{display:none}
-  details.sheet summary::after{content:"+";font-size:20px;color:var(--stone);font-weight:400;line-height:1}
-  details.sheet[open] summary::after{content:"–"}
-  .sheet-body{padding:4px 18px 20px;border-top:1px solid var(--border-soft);font-size:15px;line-height:1.55}
-  .sheet-body h4{margin:20px 0 6px;font-size:15px;font-weight:500;color:var(--near-black);
-       border-left:3px solid var(--brand);padding-left:10px}
-  .sheet-body h4:first-child{margin-top:16px}
-  .sheet-body ul{margin:4px 0 0;padding-left:18px}
-  .sheet-body li{margin:4px 0;color:var(--olive)}
-  .sheet-body li::marker{color:var(--brand)}
-  .sheet-body li b{color:var(--near-black);font-weight:500}
-
   footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--border);color:var(--stone);font-size:13px;line-height:1.5}
   footer p{margin:0}
 
@@ -204,7 +189,6 @@
     .seg button:hover:not(.on){background:var(--warm-sand)}
     .cv:hover{box-shadow:0 4px 24px rgba(0,0,0,.05)}
     .opt:hover:not(:disabled){border-color:#d4d0c4;background:var(--ivory)}
-    details.sheet summary:hover{background:var(--parchment)}
     a:hover{color:var(--brand-light)}
   }
   @media (prefers-reduced-motion:reduce){
@@ -261,8 +245,8 @@
       <span class="rc-sub">Source</span>
       <div class="seg" id="segScope">
         <button data-scope="all">All</button>
-        <button data-scope="word">Word</button>
-        <button data-scope="lecture">In-class</button>
+        <button data-scope="word">Exercises</button>
+        <button data-scope="lecture">Lecture</button>
       </div>
       <span class="rc-sub">Questions</span>
       <div class="seg" id="segSize">
@@ -285,13 +269,10 @@
     <div class="sum-actions">
       <button class="btn primary" id="nextBtn">Next round</button>
       <button class="btn" id="againWrongBtn">Retry wrong</button>
-      <button class="btn" id="expandBtn">Open cheat sheet</button>
     </div>
   </div>
 
   <div id="questions"></div>
-
-  <div id="afterQuestions"></div>
 
   <footer>
     <p>CS5488 Big Data Algorithms and Tech</p>
@@ -1508,7 +1489,7 @@ const BANK = [
     answer:["A","B","C"],
     why:"The lecture's three: <b>fault tolerance</b> (recompute from lineage), <b>scalability</b> (partitioned, add nodes), <b>data locality</b> (schedule work where the data is).",
     tip:"Careful — Exercise 7 phrases the same idea as resilient / distributed / immutable, while the lecture quiz uses fault tolerance / scalability / data locality. They describe the same properties from different angles; answer whichever vocabulary the question uses.",
-    ref:"In-class quiz · Spark (RDD characteristics)"
+    ref:"Lecture · Spark (RDD characteristics)"
   },
   {
     id:"lq-flink", ex:9, topic:"Flink vs Spark", type:"mcq",
@@ -1521,7 +1502,7 @@ const BANK = [
     answer:"B",
     why:"Flink is a newer generation engine with genuinely better streaming semantics (true event-at-a-time, low latency), but “always outperforms” is false: performance depends on the workload, and Spark remains competitive or better on many batch and ML workloads.",
     tip:"Exam statements containing <b>always</b>, <b>never</b> or <b>can only</b> are usually false. Say what it is better <i>at</i>, not that it is better everywhere.",
-    ref:"In-class quiz · Spark / Flink"
+    ref:"Lecture · Spark / Flink"
   },
   {
     id:"lq-spark-lang", ex:9, topic:"Spark's native language", type:"mcq",
@@ -1538,7 +1519,7 @@ const BANK = [
     answer:"C",
     why:"Spark is written in <b>Scala</b> and runs on the JVM. Python, Java, R and SQL are APIs layered on top of the same engine.",
     tip:"If the question says “native language”, it means the implementation language, not the most-used API. That distinction is exactly what the poll tested.",
-    ref:"In-class quiz · Spark (language)"
+    ref:"Lecture · Spark (language)"
   },
   {
     id:"lq-hybrid", ex:9, topic:"MPI + OpenMP hybrid", type:"mcq",
@@ -1551,7 +1532,7 @@ const BANK = [
     answer:"A",
     why:"A supercomputer is a cluster of multicore nodes: <b>MPI across nodes</b> (message passing between processes) and <b>OpenMP within a node</b> (threads sharing memory). Using both is the hybrid model, and it reduces the number of MPI ranks while still exploiting on-node parallelism.",
     tip:"The usual layout is one MPI process per NUMA domain or per socket, with OpenMP threads inside it.",
-    ref:"In-class quiz · MPI/OpenMP"
+    ref:"Lecture · MPI/OpenMP"
   },
   {
     id:"lq-spark-trends", ex:9, topic:"Trends behind Spark", type:"multi",
@@ -1575,7 +1556,7 @@ const BANK = [
     answer:["A","B","C","D"],
     why:"The four: <b>distributed computing</b>, <b>big data</b>, <b>machine learning</b>, <b>data processing</b>. Spark unified batch, SQL, streaming and ML on one in-memory engine.",
     tip:"This was the poll most people got wrong — they picked “memory cost” or “stream velocity”. Learn the exact four.",
-    ref:"In-class quiz · Spark (motivation)"
+    ref:"Lecture · Spark (motivation)"
   },
   {
     id:"lq-pig-hive", ex:9, topic:"Pig Latin vs HiveQL", type:"mcq",
@@ -1588,7 +1569,7 @@ const BANK = [
     answer:"A",
     why:"<code>FOREACH … GENERATE</code> iterates over the input relation and emits selected or computed fields — semantically the same as a <b>projection</b> in SQL, i.e. <code>SELECT … FROM …</code>.",
     tip:"The broader mapping: Pig Latin is procedural data flow (LOAD → FOREACH/GENERATE → GROUP → STORE), HiveQL is declarative SQL. Same work, different style.",
-    ref:"In-class quiz · Pig / Hive"
+    ref:"Lecture · Pig / Hive"
   },
   {
     id:"lq-ts-components", ex:9, topic:"Components of a time series", type:"multi",
@@ -1608,7 +1589,7 @@ const BANK = [
     answer:["A","B","C","E"],
     why:"The four components are <b>trend</b>, <b>seasonality</b>, <b>cyclicity</b> and <b>randomness</b> (irregular). A common formulation writes the series as a combination of these four.",
     tip:"Seasonality has a fixed, known period; cyclicity does not. Randomness is what should be left over when the model is good — exactly the white-noise residual from Exercise 6.",
-    ref:"In-class quiz · Time series components"
+    ref:"Lecture · Time series components"
   },
   {
     id:"lq-arima-two", ex:9, topic:"Parts of ARIMA", type:"mcq",
@@ -1621,7 +1602,7 @@ const BANK = [
     answer:"B",
     why:"ARIMA has <b>three</b> parts: <b>AR</b> (autoregressive), <b>I</b> (integrated — the number of differences needed for stationarity) and <b>MA</b> (moving average). An ARMA model is the two-component one; adding the I is what makes it ARIMA.",
     tip:"The name itself is the formula: AR-I-MA(p,d,q). If a statement mentions only AR and MA, it is describing ARMA, not ARIMA.",
-    ref:"In-class quiz · ARIMA"
+    ref:"Lecture · ARIMA"
   },
   {
     id:"lq-differencing", ex:9, topic:"Differencing", type:"mcq",
@@ -1634,7 +1615,7 @@ const BANK = [
     answer:"A",
     why:"Differencing subtracts the previous value (or the value one season back), which removes a trend or a seasonal pattern and makes the mean stationary. Applying it repeatedly gives higher-order differencing, and the order used is the <b>d</b> in ARIMA.",
     tip:"Do not over-difference: each extra difference inflates variance and can introduce artificial negative autocorrelation. Usually d = 0, 1 or 2.",
-    ref:"In-class quiz · Time series / differencing"
+    ref:"Lecture · Time series / differencing"
   },
   {
     id:"lq-mr-philosophy", ex:9, topic:"MapReduce philosophy", type:"mcq",
@@ -1647,7 +1628,7 @@ const BANK = [
     answer:"B",
     why:"MapReduce scales <b>horizontally</b>: add more commodity nodes and the same code runs on more splits. Scaling vertically (buying a bigger machine) is the approach MapReduce was designed to escape, because it is expensive and hits a ceiling.",
     tip:"This is the same vertical/horizontal distinction as the SQL-vs-NoSQL table — one idea, asked twice.",
-    ref:"In-class quiz · MapReduce"
+    ref:"Lecture · MapReduce"
   },
   {
     id:"lq-map-reduce-connect", ex:9, topic:"Map to Reduce link", type:"multi",
@@ -1667,7 +1648,7 @@ const BANK = [
     answer:["A","D"],
     why:"Map emits <b>key-value pairs</b>; the framework then runs a <b>shuffle and sort</b> that moves all values sharing a key to the same reducer, in sorted order. Those two together are the bridge between the phases.",
     tip:"The shuffle is the expensive part — every join and groupByKey pays for it. Holding “shuffle = network + disk” in mind explains most MapReduce performance questions.",
-    ref:"In-class quiz · MapReduce"
+    ref:"Lecture · MapReduce"
   },
   {
     id:"lq-pig-client", ex:9, topic:"Pig compilation", type:"mcq",
@@ -1680,7 +1661,7 @@ const BANK = [
     answer:"A",
     why:"Pig's front end parses the Pig Latin script, applies logical and physical optimisations, and compiles it into one or more MapReduce jobs — all on the <b>client side</b>, before anything is submitted to YARN.",
     tip:"So Pig is a translator, not an execution engine: the cluster only ever sees MapReduce jobs.",
-    ref:"In-class quiz · Pig"
+    ref:"Lecture · Pig"
   },
   {
     id:"lq-pig-dataflow", ex:9, topic:"Pig Latin paradigm", type:"mcq",
@@ -1693,7 +1674,7 @@ const BANK = [
     answer:"A",
     why:"Pig Latin describes a <b>data flow</b> — a directed pipeline of transformations over relations — rather than a sequence of imperative statements. That is why it is called a data-flow language and why HiveQL (declarative SQL) is its natural counterpart.",
     tip:"Three paradigms worth naming in an answer: declarative (SQL/HiveQL), data-flow (Pig Latin), and low-level procedural (raw MapReduce).",
-    ref:"In-class quiz · Pig"
+    ref:"Lecture · Pig"
   },
   {
     id:"lq-zipf", ex:9, topic:"Zipf's law", type:"mcq",
@@ -1706,7 +1687,7 @@ const BANK = [
     answer:"B",
     why:"Zipf's law: <b>frequency ∝ 1 / rank</b> — frequency is <b>inversely</b> proportional to rank. The most frequent word occurs roughly twice as often as the second most frequent, three times as often as the third, and so on, giving the familiar long tail.",
     tip:"Consequence for search engines: a handful of terms cover most occurrences. This is why stop words carry little information and why IDF down-weights them.",
-    ref:"In-class quiz · Text analysis"
+    ref:"Lecture · Text analysis"
   },
   {
     id:"lq-flynn-dim", ex:9, topic:"Flynn's dimensions", type:"multi",
@@ -1724,7 +1705,7 @@ const BANK = [
     answer:["B","C"],
     why:"Flynn crosses exactly two dimensions: <b>instruction stream</b> (single or multiple) and <b>data stream</b> (single or multiple), giving SISD, SIMD, MISD and MIMD. Nothing else enters the taxonomy.",
     tip:"Because it is only a 2×2, you can always reconstruct all four classes even if you forget one — which is why the exam likes it.",
-    ref:"In-class quiz · Flynn's taxonomy"
+    ref:"Lecture · Flynn's taxonomy"
   },
   {
     id:"lq-dist-comm", ex:9, topic:"Distributed memory interconnect", type:"mcq",
@@ -1741,7 +1722,7 @@ const BANK = [
     answer:"A",
     why:"Nodes in a distributed-memory system are joined by an <b>interconnection network</b> — a switched fabric such as InfiniBand or a custom torus/mesh — over which messages travel. The network's topology and latency largely determine how well MPI applications scale.",
     tip:"Contrast the two: shared memory communicates over a bus or crossbar inside the machine; distributed memory communicates over an interconnection network between machines.",
-    ref:"In-class quiz · Parallel architecture"
+    ref:"Lecture · Parallel architecture"
   },
   {
     id:"lq-porter", ex:9, topic:"Porter's stemmer", type:"mcq",
@@ -1754,7 +1735,7 @@ const BANK = [
     answer:"A",
     why:"Porter's stemmer is a set of <b>suffix-stripping rules</b> applied by pattern, with no lexical resource. That is why it is fast and language-agnostic in principle — and also why its output may not be a real word (studies → studi).",
     tip:"The exam-friendly contrast: <b>stemming</b> = rules only, no dictionary, output can be a non-word; <b>lemmatization</b> = dictionary plus POS, output is always a real lemma.",
-    ref:"In-class quiz · Text preprocessing"
+    ref:"Lecture · Text preprocessing"
   },
   {
     id:"lq-cache", ex:9, topic:"cache() semantics", type:"mcq",
@@ -1767,7 +1748,7 @@ const BANK = [
     answer:"B",
     why:"<code>cache()</code> is a <b>lazy</b> annotation, not an eager load. It marks the RDD so that the first time an action computes it, the partitions are retained in memory for reuse. Immediately after the call, memory holds nothing new.",
     tip:"This one question pins together lazy evaluation, the transformation/action split, and why cache() is useful: the data lands in memory on the <i>first action</i>, and every later action reuses it.",
-    ref:"In-class quiz · Spark (caching)"
+    ref:"Lecture · Spark (caching)"
   },
   {
     id:"lq-dm-tm", ex:9, topic:"Data mining vs text mining", type:"mcq",
@@ -1786,7 +1767,7 @@ const BANK = [
     answer:"E",
     why:"The lecture's answer is <b>statistical testing</b> — the emphasis on hypothesis testing and significance on top of the models. Text mining adds the representation problem (turning unstructured text into features) and then applies statistics and ML; the distinguishing methodological element the lecture points to is the statistical test.",
     tip:"If this resurfaces, answer with the lecture's framing rather than a general textbook one — the poll is testing the slide, not the literature.",
-    ref:"In-class quiz · Text mining"
+    ref:"Lecture · Text mining"
   },
   {
     id:"lq-design-considerations", ex:9, topic:"Parallel design considerations", type:"multi",
@@ -1811,7 +1792,7 @@ const BANK = [
     answer:["C","E","F"],
     why:"The lecture's design considerations are technical: understanding the problem, data dependencies, load balancing, communication overhead and I/O. <b>Technology availability</b>, <b>artificial intelligence</b> and <b>user acceptance</b> are organisational or product concerns and were not part of the list.",
     tip:"Read the question carefully — it asks which were <b>not</b> mentioned. On a “which are NOT” item, the majority of options are correct-sounding statements about the topic; the answer is the odd ones out.",
-    ref:"In-class quiz · Parallel program design"
+    ref:"Lecture · Parallel program design"
   },
 ];
 
@@ -1845,15 +1826,15 @@ function escapeHTML(s){
 
 function byId(id){ return BANK.find(q => q.id === id); }
 
-function exLabel(ex){ return ex <= 8 ? "Word exercise " + ex : "In-class quiz"; }
-function exShort(ex){ return ex <= 8 ? "Ex" + ex : "LQ"; }
+function exLabel(ex){ return ex <= 8 ? "Exercise " + ex : "Lecture"; }
+function exShort(ex){ return ex <= 8 ? "Ex" + ex : "Lec"; }
 function isLecture(q){ return q.ex > 8; }
 
 // Origin badge: which document the question came from.
 function originOf(q){
   return isLecture(q)
-    ? { label: "In-class quiz", cls: "lecture" }
-    : { label: "Word exercise " + q.ex, cls: "src" };
+    ? { label: "Lecture", cls: "lecture" }
+    : { label: "Exercise " + q.ex, cls: "src" };
 }
 
 /* =========================================================
@@ -2196,8 +2177,8 @@ function renderAll(){
 function updateRoundCard(){
   document.getElementById("rcRound").textContent = "Round " + state.round.n;
   const total = state.round.ids.length;
-  const scopeNote = state.scope === "word" ? " · Word exercises only"
-                  : state.scope === "lecture" ? " · In-class quiz only" : "";
+  const scopeNote = state.scope === "word" ? " · Exercises"
+                  : state.scope === "lecture" ? " · Lecture" : "";
   document.getElementById("rcSub").textContent = total + " question" + (total === 1 ? "" : "s")
     + (state.round.kind === "wrong" ? " · retry wrong" : "")
     + scopeNote
@@ -2338,145 +2319,12 @@ function showSummary(){
 }
 
 /* =========================================================
-   Cheat sheet
-   ========================================================= */
-const SHEET = [
-  { ex:1, title:"Big data basics: 5 Vs, structural levels, ACID/BASE/CAP", items:[
-    "<b>5 Vs</b>: Volume, Variety, Velocity, Value, Veracity",
-    "<b>Levels</b>: Structured (rows, types) → Semi (pattern, parseable — XML) → Quasi (erratic/time-varying, unparseable — clickstream) → Unstructured (images, text, video)",
-    "<b>DS vs BI</b>: DS looks forward and explores; BI looks back and explains",
-    "<b>Players</b>: data devices, data collectors, data aggregators, data users &amp; buyers",
-    "<b>ACID</b>: Atomicity, Consistency, Isolation, Durability",
-    "<b>BASE</b>: Basically Available, Soft state, Eventually consistent",
-    "<b>CAP</b>: Consistency, Availability, Partition tolerance — pick two; partitions are unavoidable, so choose CP or AP"
-  ]},
-  { ex:2, title:"NoSQL and MongoDB", items:[
-    "<b>Mapping</b>: Volume ↔ Partitioning; Velocity ↔ BASE properties; Variety ↔ Various data models",
-    "<b>Categories</b>: Document, Key-Value, Column (wide-column), Graph",
-    "<b>Create collection</b>: <code>db.createCollection('salesdata')</code>",
-    "<b>Top two</b>: <code>db.salesData.find({}, {name:1}).sort({sales:-1}).limit(2)</code>",
-    "<b>Consistent hashing</b>: extensive key re-mapping; uneven data distribution",
-    "<b>Wide-column</b>: sparse massive data; nulls not stored",
-    "<b>HBase CRUD</b>: Create, Read, Update, Delete",
-    "<b>Graph</b>: vertices + edges; everything is a node, an edge or an attribute",
-    "<b>SQL vs NoSQL</b>: relational/non-relational; structured/semi; strict/dynamic schema; ACID/mostly BASE; strong/eventual-to-strong; consistency/availability first; vertical/horizontal"
-  ]},
-  { ex:3, title:"Text analysis: query optimisation, similarity, evaluation", items:[
-    "<b>Corpus and its dimension</b>: a large collection of text; dimension = number of distinct words (base forms), which sets the vector space size",
-    "<b>Four-word query</b>: process terms in increasing document frequency, so the candidate set shrinks first",
-    "<b>Term-document matrix</b>: a<sub>1x</sub> and a<sub>2x</sub> are the weights of the <i>same</i> term in the two documents",
-    "<b>Similarity</b>: cosine, Dice, Jaccard",
-    "<b>Two-word phrases</b>: biword indexes",
-    "<b>Evaluation</b>: Precision = TP/(TP+FP); Recall = TP/(TP+FN); picky → high P low R; relaxed → low P high R",
-    "<b>PR curve</b>: sweep the threshold, plot (recall, precision), area = AUPRC",
-    "<b>Parsing</b>: POS tagging, lemmatization, stemming",
-    "<b>Framework</b>: text representation (tokenization, case folding, TF-IDF) → topic modelling (LDA) → sentiment analysis"
-  ]},
-  { ex:4, title:"Parallel architecture: von Neumann, Flynn, Amdahl", items:[
-    "<b>von Neumann</b>: instructions and data share one electronic memory (stored program)",
-    "<b>Four parts</b>: memory, control unit, ALU, I/O",
-    "<b>Flynn</b>: SISD (single core), SIMD (vector/GPU), MISD (rarely built), MIMD (multicore, clusters)",
-    "<b>Amdahl</b>: speedup = 1/((P/N)+S); the ceiling as N→∞ is 1/S",
-    "<b>UMA vs NUMA</b>: UMA shares one memory pool with equal access time; NUMA distributes memory, local faster than remote",
-    "<b>Shared-memory drawback</b>: data locality is hard to understand and manage under asynchronous access",
-    "<b>Distributed memory</b>: each task has local memory and exchanges messages",
-    "<b>Data dependency</b>: execution order changes the result because tasks share a storage location",
-    "<b>Load balancing</b>: spread work evenly, cut idle time, maximise performance"
-  ]},
-  { ex:5, title:"Hadoop: HDFS, MapReduce, YARN, HBase", items:[
-    "<b>Components</b>: HDFS stores, MapReduce computes, YARN schedules, Hive gives SQL, HBase gives real-time read/write",
-    "<b>HDFS trio</b>: NameNode holds namespace and metadata; DataNode stores blocks and serves reads/writes; Secondary NameNode merges fsimage and edits (it is <b>not</b> a hot standby)",
-    "<b>Map/Reduce</b>: Map processes splits in parallel and emits key-value pairs; Reduce groups by key and aggregates",
-    "<b>Pseudocode</b>: (category, sales) → sum per key; Electronics = 1500.25 + 1200.50 = 2700.75",
-    "<b>YARN fixed</b>: JobTracker bottleneck/single point; low utilisation because only MapReduce ran",
-    "<b>Data locality</b>: avoid moving data; HDFS exposes block locations so the scheduler can place tasks on nodes holding replicas",
-    "<b>Nodes</b>: master (NameNode + ResourceManager), worker (DataNode + NodeManager), client",
-    "<b>Replication</b>: default factor 3 — no data loss, fault tolerance, concurrent reads",
-    "<b>HBase vs HDFS</b>: HBase for real-time random read/write (column families); HDFS for batch sequential access to large files"
-  ]},
-  { ex:6, title:"Time series: Box-Jenkins and ARIMA", items:[
-    "<b>Three steps</b>: identification (ACF/PACF give p, d, q) → estimation (maximum likelihood) → diagnostic checking (residuals must be white noise)",
-    "<b>ARIMA</b>: AR depends on past values; I is the differencing order; MA depends on past error terms",
-    "<b>Slow ACF decay</b> (0.8 → 0.1): the autocorrelation tails off, typical of an AR process",
-    "<b>Stationarity</b>: mean, variance and autocovariance do not change with time",
-    "<b>AR vs MA</b>: AR uses past <i>observations</i>; MA uses past <i>errors</i>",
-    "<b>Preprocessing</b>: log (variance) + seasonal differencing at lag 12 + first differencing (trend) + outlier check",
-    "<b>Model choice</b>: AIC and BIC are smaller-is-better and both penalise parameter count (BIC more strongly)",
-    "<b>Residuals</b>: white noise, normal, homoscedastic, zero mean; Ljung-Box (autocorrelation), Shapiro-Wilk (normality), residual plots",
-    "<b>Strengths/limits</b>: theory, flexibility, parsimony vs linear-only, univariate, manual order selection"
-  ]},
-  { ex:7, title:"Spark: RDD, transformations, shared variables", items:[
-    "<b>MapReduce vs Spark</b>: key-value pairs vs RDD; disk vs in-memory; eager vs lazy; slow vs fast on iteration; narrow vs rich API",
-    "<b>RDD properties</b>: resilient (lineage recompute), distributed (partitioned), immutable (transforms create new RDDs)",
-    "<b>Transformations</b>: map, filter, groupByKey (lazy); <b>actions</b>: count, collect, reduce, saveAsTextFile (trigger work)",
-    "<b>Filtering</b>: <code>errorLines = logLinesRDD.filter(lambda line: \"ERROR\" in line)</code>",
-    "<b>Lazy evaluation</b>: build the DAG first, optimise at the action, pipeline stages, less data movement",
-    "<b>Library matching</b>: Spark SQL → D, MLlib → A, Streaming → C, GraphX → B",
-    "<b>Broadcast variable</b>: large read-only data (lookup table, model) shipped once per executor",
-    "<b>Why iteration is fast</b>: MapReduce writes to disk each round; Spark caches RDDs in memory across rounds",
-    "<b>Accumulator</b>: parallel counters; tasks can only write, the driver reads the final value"
-  ]},
-  { ex:8, title:"MPI / OpenMP / GPU / tool spectrum", items:[
-    "<b>MPI vs OpenMP</b>: distributed vs shared memory; explicit messages vs direct memory access; library calls (MPI_Send) vs compiler directives (#pragma omp parallel)",
-    "<b>fork-join</b>: the master thread forks a team at a parallel region and joins them at the end",
-    "<b>MPI_Bcast</b> is one-to-all; <b>MPI_Reduce</b> is all-to-one",
-    "<b>CPU vs GPU</b>: a few strong cores optimised for latency vs hundreds of simple cores optimised for throughput",
-    "<b>Polars</b>: automatic multicore, Rust core, Apache Arrow zero-copy, query optimiser, out-of-core (any two)",
-    "<b>Explicit vs implicit</b>: MPI gives control at the cost of effort; Spark automates scheduling and fault tolerance at the cost of control",
-    "<b>Word count</b>: Spark pays scheduling, shuffle and lineage overhead; MPI on a tight HPC cluster has almost none",
-    "<b>OpenACC</b>: compiler directives mark hot loops; the compiler generates GPU kernels and moves data"
-  ]},
-  { ex:9, title:"In-class quiz (Slido) — the traps the lecturer chose", items:[
-    "<b>RDD characteristics</b>: fault tolerance, scalability, data locality — <i>not</i> redundancy, data dependency or readiness",
-    "<b>Spark's native language</b>: Scala (Java runs on the JVM but is not the native language)",
-    "<b>Four trends behind Spark</b>: distributed computing, big data, machine learning, data processing — not memory cost, LLMs or stream velocity",
-    "<b>Flink</b>: a newer generation engine, but “always outperforms Spark” is false",
-    "<b>MapReduce philosophy</b>: scale <i>horizontally</i>, not vertically",
-    "<b>Connecting Map and Reduce</b>: key-value pairing plus shuffle and sort",
-    "<b>Pig Latin</b>: a data-flow language; it compiles client-side into MapReduce jobs; <code>foreach … generate</code> ≈ <code>select … from</code>",
-    "<b>Zipf's law</b>: frequency is <i>inversely</i> proportional to rank",
-    "<b>Flynn's dimensions</b>: instruction stream and data stream",
-    "<b>Distributed memory</b> is wired by an interconnection network",
-    "<b>Porter's stemmer</b>: rule-based, needs no dictionary",
-    "<b>Four components of a time series</b>: trend, seasonality, cyclicity, randomness — liquidity is not one",
-    "<b>ARIMA</b> has three parts (AR, I, MA), not two",
-    "<b>Differencing</b> can be applied repeatedly to reach stationarity",
-    "<b>MPI + OpenMP hybrid</b> is the norm on modern supercomputers",
-    "<b>RDD cache()</b> is lazy — data is not in memory until an action runs",
-    "<b>Data mining vs text mining</b>: the lecture's answer is the statistical test",
-    "<b>Porter vs lemmatization</b>: stemming is rule-based; lemmatization needs a dictionary",
-    "<b>Parallel program design</b>: technology availability, AI and user acceptance were <i>not</i> lecture topics"
-  ]}
-];
-
-function renderSheet(){
-  const host = document.getElementById("afterQuestions");
-  host.innerHTML = "";
-  const d = document.createElement("details");
-  d.className = "sheet";
-  d.innerHTML = "<summary>Cheat sheet · every key point from the eight Word exercises, plus the in-class quiz</summary>";
-  const body = el("div", "sheet-body");
-  SHEET.forEach(s => {
-    body.appendChild(el("h4", null, exLabel(s.ex) + " — " + s.title));
-    const ul = document.createElement("ul");
-    s.items.forEach(t => { const li = document.createElement("li"); li.innerHTML = t; ul.appendChild(li); });
-    body.appendChild(ul);
-  });
-  d.appendChild(body);
-  host.appendChild(d);
-}
-
-/* =========================================================
    Wiring
    ========================================================= */
 document.getElementById("submitBtn").addEventListener("click", submit);
 document.getElementById("nextBtn").addEventListener("click", () => startRound("new"));
 document.getElementById("wrongBtn").addEventListener("click", () => startRound("wrong"));
 document.getElementById("againWrongBtn").addEventListener("click", () => startRound("wrong"));
-document.getElementById("expandBtn").addEventListener("click", () => {
-  const d = document.querySelector("details.sheet");
-  if (d){ d.open = true; d.scrollIntoView({ behavior: "smooth", block: "start" }); }
-});
 document.querySelectorAll("#segSize button").forEach(b => {
   b.addEventListener("click", () => {
     const size = Number(b.dataset.size);
@@ -2504,7 +2352,6 @@ document.querySelectorAll("#segScope button").forEach(b => {
 renderCoverage();
 if (!state.round) startRoundFirst();
 renderAll();
-renderSheet();
 window.addEventListener("beforeunload", save);
 </script>
 </body>
