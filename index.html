@@ -30,6 +30,7 @@
     --latin-ui:system-ui, -apple-system, "Segoe UI", sans-serif;
   }
   *{box-sizing:border-box}
+  [hidden]{display:none !important}
   html{-webkit-text-size-adjust:100%;color-scheme:light}
   body{
     margin:0;background:var(--parchment);color:var(--near-black);
@@ -54,9 +55,13 @@
   h1{font-family:var(--serif);font-size:40px;line-height:1.15;font-weight:500;letter-spacing:0;
      margin:0;padding-left:14px;border-left:3px solid var(--brand);text-wrap:balance}
   .quiet{font-family:var(--latin-ui);font-size:13px;color:var(--olive);white-space:nowrap}
+  .top-links{display:flex;align-items:baseline;gap:16px}
+  #toQuiz{display:none}
+  body.bank #toQuiz{display:inline}
   .meta-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
   .pill{display:inline-flex;align-items:center;gap:6px;background:var(--ivory);border:1px solid var(--border);
         border-radius:999px;padding:5px 13px;font-family:var(--latin-ui);font-size:13px;color:var(--olive)}
+  a.pill{color:var(--olive)}
   .pill b{color:var(--near-black);font-weight:500}
 
   .bar{position:sticky;top:0;z-index:20;margin:28px calc(var(--pad) * -1) 0;padding:12px var(--pad);
@@ -82,10 +87,10 @@
   .rc-sub{font-family:var(--latin-ui);font-size:13px;color:var(--stone)}
   .rc-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
   .seg{display:inline-flex;border:1px solid var(--border);border-radius:999px;overflow:hidden;background:var(--parchment)}
-  .seg button{padding:7px 14px;font-family:var(--latin-ui);font-size:13px;font-weight:500;color:var(--olive);
+  .seg button,.seg a{padding:7px 14px;font-family:var(--latin-ui);font-size:13px;font-weight:500;color:var(--olive);
               border-right:1px solid var(--border);transition:background .13s,color .13s}
-  .seg button:last-child{border-right:none}
-  .seg button.on{background:var(--brand);color:var(--ivory)}
+  .seg button:last-child,.seg a:last-child{border-right:none}
+  .seg button.on,.seg a.on{background:var(--brand);color:var(--ivory)}
 
   .cover{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:12px}
   .cover-cap{font-family:var(--latin-ui);font-size:12px;letter-spacing:.12em;text-transform:uppercase;
@@ -180,13 +185,28 @@
   .allgood{font-size:15px;color:var(--brand);font-weight:500}
   .sum-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
 
+  body.bank .meta-row,body.bank .cover-cap,body.bank #cover,body.bank #practice{display:none}
+  .picks{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px}
+  .pick{display:flex;flex-direction:column;align-items:flex-start;gap:6px;background:var(--ivory);
+        border:1px solid var(--border);border-radius:8px;padding:22px 22px 20px;color:inherit}
+  .pick-k{font-family:var(--latin-ui);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--brand);font-weight:500}
+  .pick b{font-family:var(--serif);font-size:28px;line-height:1.15;font-weight:500;color:var(--near-black);
+          font-variant-numeric:lining-nums tabular-nums}
+  .pick span:last-child{color:var(--olive);font-size:15px;line-height:1.5;max-width:36ch}
+  .bank-tools{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:28px}
+  .bank-note{margin:16px 0 0;color:var(--olive);font-size:15px}
+  .bank-h{font-size:15px;font-weight:500;margin:28px 0 0;padding-left:10px;border-left:3px solid var(--brand)}
+  .blank-line{flex:1;min-width:180px;height:1.4em;border-bottom:1px solid var(--border)}
+
   footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--border);color:var(--stone);font-size:13px;line-height:1.5}
   footer p{margin:0}
 
   @media (hover:hover){
     .btn:hover:not(:disabled){background:var(--brand-tint);transform:translateY(-1px)}
     .btn.primary:hover:not(:disabled){background:var(--brand-light);border-color:var(--brand-light);color:var(--ivory)}
-    .seg button:hover:not(.on){background:var(--warm-sand)}
+    .seg button:hover:not(.on),.seg a:hover:not(.on){background:var(--warm-sand)}
+    a.pill:hover{border-color:var(--brand);color:var(--brand)}
+    .pick:hover{border-color:var(--brand)}
     .cv:hover{box-shadow:0 4px 24px rgba(0,0,0,.05)}
     .opt:hover:not(:disabled){border-color:#d4d0c4;background:var(--ivory)}
     a:hover{color:var(--brand-light)}
@@ -208,6 +228,7 @@
     .blank-label{min-width:100%}
     .roundcard{padding:16px}
     .bar .count{min-width:72px}
+    .picks{grid-template-columns:1fr}
   }
 </style>
 </head>
@@ -216,12 +237,15 @@
 
   <header>
     <div class="top">
-      <p class="kicker">Practice</p>
-      <a class="quiet" href="how-it-works.html">How it works</a>
+      <p class="kicker" id="kicker">Practice</p>
+      <span class="top-links">
+        <a class="quiet" id="toQuiz" href="#practice">Quiz</a>
+        <a class="quiet" href="how-it-works.html">How it works</a>
+      </span>
     </div>
     <h1>CS5488 Big Data Algorithms and Tech</h1>
     <div class="meta-row">
-      <span class="pill">Bank <b id="pBank">—</b></span>
+      <a class="pill" href="#bank">Bank <b id="pBank">—</b></a>
       <span class="pill">Seen <b id="pSeen">0</b></span>
       <span class="pill">Accuracy <b id="pAcc">—</b></span>
       <span class="pill" id="pBestWrap" style="display:none">Best round <b id="pBest">—</b></span>
@@ -230,6 +254,33 @@
     <div class="cover" id="cover"></div>
   </header>
 
+  <div id="bankView" hidden>
+    <div class="picks" id="bankPicks">
+      <a class="pick" href="#exercises">
+        <span class="pick-k">Exercises</span>
+        <b id="exCount">—</b>
+        <span>Canvas exercise documents, sets 1–8.</span>
+      </a>
+      <a class="pick" href="#lecture">
+        <span class="pick-k">Lecture</span>
+        <b id="lecCount">—</b>
+        <span>The in-class quiz.</span>
+      </a>
+    </div>
+    <div id="bankListWrap" hidden>
+      <div class="bank-tools">
+        <div class="seg" id="bankSeg">
+          <a href="#exercises" data-bank="exercises">Exercises</a>
+          <a href="#lecture" data-bank="lecture">Lecture</a>
+        </div>
+        <a class="quiet" href="#bank">Choose a set</a>
+      </div>
+      <p class="bank-note" id="bankNote"></p>
+      <div id="bankList"></div>
+    </div>
+  </div>
+
+  <div id="practice">
   <div class="bar">
     <div class="count">Round <b id="doneCount">0</b>/<b id="roundTotal">0</b></div>
     <div class="track"><i id="trackFill"></i></div>
@@ -273,6 +324,7 @@
   </div>
 
   <div id="questions"></div>
+  </div>
 
   <footer>
     <p>CS5488 Big Data Algorithms and Tech</p>
@@ -2319,6 +2371,76 @@ function showSummary(){
 }
 
 /* =========================================================
+   Bank browser — the two source sets, listed in full
+   ========================================================= */
+function bankKind(){
+  const h = location.hash.slice(1);
+  return h === "bank" || h === "exercises" || h === "lecture" ? h : "";
+}
+
+function buildBankCard(q, idx){
+  const card = el("div", "q");
+  const head = el("div", "q-head");
+  head.appendChild(el("span", "num", String(idx)));
+  head.appendChild(el("span", "tag", q.topic));
+  if (q.type === "multi") head.appendChild(el("span", "tag multi", "Select all that apply"));
+  if (q.type === "fill") head.appendChild(el("span", "tag", "Fill in"));
+  card.appendChild(head);
+  card.appendChild(el("p", "stem", q.stem));
+
+  if (q.type === "mcq" || q.type === "multi"){
+    const wrap = el("div", "opts");
+    q.options.forEach((o, di) => {
+      const row = el("div", "opt");
+      row.innerHTML = '<span class="k">' + (q.type === "multi" ? "&#9679;" : LETTERS[di]) + '</span><span class="t"></span>';
+      row.querySelector(".t").innerHTML = o.t;
+      wrap.appendChild(row);
+    });
+    card.appendChild(wrap);
+  } else {
+    const wrap = el("div", "blanks");
+    q.blanks.forEach(b => {
+      const row = el("div", "blank-row");
+      row.appendChild(el("span", "blank-label", b.label));
+      row.appendChild(el("span", "blank-line"));
+      wrap.appendChild(row);
+    });
+    card.appendChild(wrap);
+  }
+  return card;
+}
+
+function renderBank(kind){
+  const pool = kind === "lecture" ? BANK.filter(isLecture) : BANK.filter(q => !isLecture(q));
+  document.getElementById("bankNote").textContent = kind === "lecture"
+    ? pool.length + " questions from the in-class quiz."
+    : pool.length + " questions from the Canvas exercise documents.";
+  document.querySelectorAll("#bankSeg a").forEach(a => {
+    a.classList.toggle("on", a.dataset.bank === kind);
+  });
+  const host = document.getElementById("bankList");
+  host.innerHTML = "";
+  const groups = [...new Set(pool.map(q => q.ex))];
+  groups.forEach(ex => {
+    const qs = pool.filter(q => q.ex === ex);
+    if (kind !== "lecture") host.appendChild(el("h2", "bank-h", "Exercise " + ex));
+    qs.forEach((q, i) => host.appendChild(buildBankCard(q, i + 1)));
+  });
+}
+
+function syncView(){
+  const kind = bankKind();
+  document.body.classList.toggle("bank", !!kind);
+  document.getElementById("kicker").textContent = kind ? "Bank" : "Practice";
+  document.getElementById("bankView").hidden = !kind;
+  const listing = kind === "exercises" || kind === "lecture";
+  document.getElementById("bankPicks").hidden = listing;
+  document.getElementById("bankListWrap").hidden = !listing;
+  if (listing) renderBank(kind);
+  if (kind) window.scrollTo(0, 0);
+}
+
+/* =========================================================
    Wiring
    ========================================================= */
 document.getElementById("submitBtn").addEventListener("click", submit);
@@ -2349,9 +2471,13 @@ document.querySelectorAll("#segScope button").forEach(b => {
   });
 });
 
+document.getElementById("exCount").textContent = BANK.filter(q => !isLecture(q)).length;
+document.getElementById("lecCount").textContent = BANK.filter(isLecture).length;
 renderCoverage();
 if (!state.round) startRoundFirst();
 renderAll();
+syncView();
+window.addEventListener("hashchange", syncView);
 window.addEventListener("beforeunload", save);
 </script>
 </body>
