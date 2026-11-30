@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Interactive practice for CS5488 Big Data. Exercise 1–8 and the in-class quiz, graded in the browser.">
+<meta name="description" content="Practice quiz for CS5488 Big Data Algorithms and Tech. Exercise 1–8 and the in-class quiz, graded in the browser.">
 <link rel="canonical" href="https://null1024-ws.github.io/CS5488-Final-Exercise/">
-<title>CS5488 Big Data · Practice Quiz</title>
+<title>CS5488 Big Data Algorithms and Tech</title>
 <style>
   :root{
     --parchment:#f5f4ed;
@@ -49,9 +49,11 @@
   header{padding:0 0 8px}
   .kicker{font-family:var(--latin-ui);font-size:12px;letter-spacing:.12em;text-transform:uppercase;
           color:var(--brand);font-weight:500;margin:0 0 14px}
-  h1{font-family:var(--serif);font-size:48px;line-height:1.15;font-weight:500;letter-spacing:0;
-     margin:0 0 14px;padding-left:14px;border-left:3px solid var(--brand);text-wrap:balance}
-  .sub{color:var(--olive);font-size:18px;line-height:1.55;margin:0;max-width:62ch;text-wrap:pretty}
+  .top{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:0 0 14px}
+  .top .kicker{margin:0}
+  h1{font-family:var(--serif);font-size:40px;line-height:1.15;font-weight:500;letter-spacing:0;
+     margin:0;padding-left:14px;border-left:3px solid var(--brand);text-wrap:balance}
+  .quiet{font-family:var(--latin-ui);font-size:13px;color:var(--olive);white-space:nowrap}
   .meta-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
   .pill{display:inline-flex;align-items:center;gap:6px;background:var(--ivory);border:1px solid var(--border);
         border-radius:999px;padding:5px 13px;font-family:var(--latin-ui);font-size:13px;color:var(--olive)}
@@ -86,7 +88,8 @@
   .seg button.on{background:var(--brand);color:var(--ivory)}
 
   .cover{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:12px}
-  .cover-cap{font-family:var(--latin-ui);font-size:12px;color:var(--stone);margin:22px 0 0;letter-spacing:.04em}
+  .cover-cap{font-family:var(--latin-ui);font-size:12px;letter-spacing:.12em;text-transform:uppercase;
+             color:var(--stone);font-weight:500;margin:28px 0 0}
   .cv{display:block;width:100%;text-align:left;font:inherit;border:1px solid var(--border-soft);
       background:var(--ivory);border-radius:8px;padding:9px 11px;color:inherit}
   .cv.on{border-color:var(--brand);box-shadow:0 0 0 1px var(--brand)}
@@ -107,7 +110,6 @@
        color:var(--stone);background:var(--parchment);border-radius:2px;padding:2px 8px}
   .tag.src,.tag.lecture{color:var(--brand);background:var(--brand-tint)}
   .tag.multi{color:var(--caution);background:var(--caution-bg);text-transform:none;letter-spacing:0}
-  .legend{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-top:14px;font-size:14px;color:var(--stone)}
   .stem{margin:0 0 18px;font-size:17px;line-height:1.55}
   .opts{display:flex;flex-direction:column;gap:8px}
   .opt{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;padding:12px 14px;
@@ -194,10 +196,7 @@
   .sheet-body li b{color:var(--near-black);font-weight:500}
 
   footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--border);color:var(--stone);font-size:13px;line-height:1.5}
-  .intro{background:var(--ivory);border:1px solid var(--border);border-radius:8px;
-       padding:18px 20px;margin-top:22px;font-size:15px;color:var(--olive);line-height:1.55}
-  .intro b{color:var(--near-black);font-weight:500}
-  .intro .dot{color:var(--brand)}
+  footer p{margin:0}
 
   @media (hover:hover){
     .btn:hover:not(:disabled){background:var(--brand-tint);transform:translateY(-1px)}
@@ -212,14 +211,13 @@
     .fb,.summary.show,.track i{animation:none;transition:none}
   }
   @media (max-width:880px){
-    h1{font-size:40px}
+    h1{font-size:34px}
     .cover{grid-template-columns:repeat(3,1fr)}
-    .sub{font-size:17px}
   }
   @media (max-width:480px){
     :root{--pad:16px}
     .wrap{padding-top:32px;padding-bottom:88px}
-    h1{font-size:32px}
+    h1{font-size:28px}
     .q{padding:18px 16px}
     .score{font-size:40px}
     .cover{grid-template-columns:repeat(2,1fr)}
@@ -233,16 +231,18 @@
 <div class="wrap">
 
   <header>
-    <p class="kicker">CS5488 · Big Data</p>
-    <h1>Practice Quiz</h1>
-    <p class="sub">Exercise 1–8 and the in-class Slido polls. Each round draws questions you have not seen yet and spreads them across topics. <b id="bankN">0</b> in the bank.</p>
+    <div class="top">
+      <p class="kicker">Practice</p>
+      <a class="quiet" href="how-it-works.html">How it works</a>
+    </div>
+    <h1>CS5488 Big Data Algorithms and Tech</h1>
     <div class="meta-row">
       <span class="pill">Bank <b id="pBank">—</b></span>
       <span class="pill">Seen <b id="pSeen">0</b></span>
       <span class="pill">Accuracy <b id="pAcc">—</b></span>
       <span class="pill" id="pBestWrap" style="display:none">Best round <b id="pBest">—</b></span>
     </div>
-    <p class="cover-cap">Coverage. Each tile shows how many questions in that set you have already seen.</p>
+    <p class="cover-cap">Coverage</p>
     <div class="cover" id="cover"></div>
   </header>
 
@@ -250,18 +250,6 @@
     <div class="count">Round <b id="doneCount">0</b>/<b id="roundTotal">0</b></div>
     <div class="track"><i id="trackFill"></i></div>
     <button class="btn primary" id="submitBtn">Submit</button>
-  </div>
-
-  <div class="intro">
-    <b>How it works</b><br>
-    <span class="dot">·</span> Choose 5, 8 or 10 questions, then submit. The next round prefers what you have not seen.<br>
-    <span class="dot">·</span> Fill-ins ignore case, spacing and full-width characters. Progress stays in this browser.<br>
-    <span class="dot">·</span> In-class questions keep the original Slido poll closed until you submit.
-    <div class="legend">
-      <span>Every question is tagged with where it came from:</span>
-      <span class="tag src">Word exercise 3</span><span>= a question printed in the BigData_Exercise1–8 .doc files</span>
-      <span class="tag lecture">In-class quiz</span><span>= a Slido poll from the lectures</span>
-    </div>
   </div>
 
   <div class="roundcard" id="roundcard">
@@ -306,8 +294,7 @@
   <div id="afterQuestions"></div>
 
   <footer>
-    <p style="margin:0 0 8px">Questions follow Exercise 1–8 and their answer sheets; the last group reproduces the in-class Slido quiz. Each explanation cites the exact question it comes from.</p>
-    <p style="margin:0">CS5488 Big Data · progress stays in this browser.</p>
+    <p>CS5488 Big Data Algorithms and Tech</p>
   </footer>
 </div>
 
@@ -2252,7 +2239,6 @@ function renderCoverage(){
 
 function updateHeader(){
   document.getElementById("pBank").textContent = BANK.length;
-  document.getElementById("bankN").textContent = BANK.length;
   document.getElementById("pSeen").textContent = Object.keys(state.stats).length;
   const r = Object.values(state.stats).reduce((s, x) => s + (x.r || 0), 0);
   const w = Object.values(state.stats).reduce((s, x) => s + (x.w || 0), 0);
