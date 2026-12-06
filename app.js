@@ -272,13 +272,13 @@ function buildQuestion(q, idx){
 }
 
 function whereHTML(q){
-  let h = '<p class="where">Source: <b>' + escapeHTML(q.ref) + "</b></p>";
+  let h = '<aside class="sources"><p><span class="k">From</span><span>' + escapeHTML(q.ref) + "</span></p>";
   if (q.slide && q.slide.length){
-    h += '<p class="cites">' + q.slide.map(s =>
-      escapeHTML(s.deck + " \u00b7 " + s.page + " " + s.file)
-    ).join("<br>") + "</p>";
+    h += '<p><span class="k">Slides</span><span>' + q.slide.map(s =>
+      escapeHTML(s.deck + " \u00b7 " + s.page) + ' <span class="file">' + escapeHTML(s.file) + "</span>"
+    ).join("<br>") + "</span></p>";
   }
-  return h;
+  return h + "</aside>";
 }
 
 function optionText(q, k){
@@ -378,7 +378,7 @@ function applyGrade(q, card){
     if (q.tip) h += '<p><span class="label">Remember:</span> ' + q.tip + "</p>";
     if (q.extra) h += '<div class="warnbox"><b>Also worth knowing</b>&nbsp; ' + q.extra + "</div>";
   }
-  h += whereHTML(q);
+  h = '<div class="note">' + h + "</div>" + whereHTML(q);
   fb.innerHTML =
     '<div class="acc"><button type="button" class="acc-btn" aria-expanded="false">' +
     (g.ok ? "Correct" : "Not quite") +
