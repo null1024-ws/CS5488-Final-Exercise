@@ -112,6 +112,22 @@ function pickIds(kind, size, scope){
   return picked.map(q => q.id);
 }
 
+function resetProgress(){
+  if (!confirm("Clear seen questions, accuracy, and the wrong list, then start again from round 1?")) return;
+  const size = state.size;
+  const scope = state.scope;
+  state.stats = {};
+  state.history = [];
+  state.best = null;
+  state.bestTotal = null;
+  state.size = size;
+  state.scope = scope;
+  state.round = null;
+  save();
+  if (bankKind()) location.hash = "#practice";
+  startRound("new");
+}
+
 function startRound(kind){
   const ids = pickIds(kind || "new", state.size, state.scope);
   const n = state.history.length + 1;
@@ -401,10 +417,13 @@ function updateRoundCard(){
   const total = state.round.ids.length;
   const scopeNote = state.scope === "word" ? " · Exercises"
                   : state.scope === "lecture" ? " · Lecture" : "";
+  const pool = scopePool(state.scope);
+  const repeating = state.round.kind !== "wrong" && pool.length > 0 && pool.every(q => state.stats[q.id]);
   document.getElementById("rcSub").textContent = total + " question" + (total === 1 ? "" : "s")
     + (state.round.kind === "wrong" ? " · retry wrong" : "")
     + scopeNote
-    + " · bank " + Object.keys(state.stats).length + "/" + QUESTIONS.length;
+    + " · bank " + Object.keys(state.stats).length + "/" + QUESTIONS.length
+    + (repeating ? " · repeating seen questions" : "");
 }
 
 function startRoundFirst(){
@@ -450,6 +469,8 @@ function updateHeader(){
   if (state.best != null){
     bw.hidden = false;
     document.getElementById("pBest").textContent = state.best + " / " + (state.bestTotal || 10);
+  } else {
+    bw.hidden = true;
   }
 }
 
@@ -671,6 +692,7 @@ function showToast(n, m){
    Wiring
    ========================================================= */
 document.getElementById("submitBtn").addEventListener("click", submit);
+document.getElementById("resetBtn").addEventListener("click", resetProgress);
 document.getElementById("nextBtn").addEventListener("click", () => startRound("new"));
 document.getElementById("wrongBtn").addEventListener("click", () => startRound("wrong"));
 document.getElementById("againWrongBtn").addEventListener("click", () => startRound("wrong"));
