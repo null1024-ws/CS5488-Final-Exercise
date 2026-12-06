@@ -113,7 +113,9 @@ function pickIds(kind, size, scope){
 }
 
 function resetProgress(){
-  if (!confirm("Clear seen questions, accuracy, and the wrong list, then start again from round 1?")) return;
+  const hasProgress = Object.keys(state.stats).length > 0 || state.history.length > 0 || state.best != null;
+  const unsaved = state.round && answeredCount() > 0 && !state.round.submitted;
+  if ((hasProgress || unsaved) && !confirm("Clear seen questions, accuracy, and the wrong list, then start again from round 1?")) return;
   const size = state.size;
   const scope = state.scope;
   state.stats = {};
@@ -126,6 +128,7 @@ function resetProgress(){
   save();
   if (bankKind()) location.hash = "#practice";
   startRound("new");
+  showToast("Started again from round 1");
 }
 
 function startRound(kind){
@@ -680,7 +683,7 @@ function renderSteps(){
 let toastTimer = 0;
 function showToast(n, m){
   const t = document.getElementById("toast");
-  t.textContent = n + " of " + m;
+  t.textContent = m == null ? n : n + " of " + m;
   t.classList.remove("show");
   void t.offsetWidth;
   t.classList.add("show");
@@ -693,6 +696,7 @@ function showToast(n, m){
    ========================================================= */
 document.getElementById("submitBtn").addEventListener("click", submit);
 document.getElementById("resetBtn").addEventListener("click", resetProgress);
+document.getElementById("resetSummaryBtn").addEventListener("click", resetProgress);
 document.getElementById("nextBtn").addEventListener("click", () => startRound("new"));
 document.getElementById("wrongBtn").addEventListener("click", () => startRound("wrong"));
 document.getElementById("againWrongBtn").addEventListener("click", () => startRound("wrong"));
