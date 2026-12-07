@@ -6,13 +6,13 @@
 <meta name="description" content="Practice quiz for CS5488 Big Data Algorithms and Tech. Exercise 1–8 and the in-class quiz, graded in the browser.">
 <link rel="canonical" href="https://null1024-ws.github.io/CS5488-Final-Exercise/">
 <title>CS5488 Big Data Algorithms and Tech</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap">
+<script>
+try{var t=localStorage.getItem("cs5488_theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(e){}
+</script>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<div class="wrap">
+<div class="page">
 
   <header>
     <div class="top">
@@ -20,6 +20,7 @@
       <span class="top-links">
         <a class="quiet" id="toQuiz" href="#practice">Quiz</a>
         <a class="quiet" href="how-it-works.html">How it works</a>
+        <button class="quiet" id="themeBtn" type="button">Dark</button>
       </span>
     </div>
     <h1>CS5488 Big Data Algorithms and Tech</h1>
@@ -29,9 +30,14 @@
       <span class="pill">Accuracy <b id="pAcc">—</b></span>
       <span class="pill" id="pBestWrap" hidden>Best round <b id="pBest">—</b></span>
     </div>
+  </header>
+
+  <aside class="rail">
     <p class="cover-cap">Coverage</p>
     <div class="cover" id="cover"></div>
-  </header>
+  </aside>
+
+  <div class="main">
 
   <div id="bankView" hidden>
     <div class="picks" id="bankPicks">
@@ -119,10 +125,32 @@
   <footer>
     <p>CS5488 Big Data Algorithms and Tech</p>
   </footer>
+  </div>
 </div>
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script src="data/questions.js"></script>
 <script src="app.js"></script>
+<script>
+(function(){
+  var btn = document.getElementById("themeBtn");
+  var media = matchMedia("(prefers-color-scheme: dark)");
+  function darkNow(){
+    var t = document.documentElement.dataset.theme;
+    if (t === "dark" || t === "light") return t === "dark";
+    return media.matches;
+  }
+  function label(){ if (btn) btn.textContent = darkNow() ? "Light" : "Dark"; }
+  label();
+  media.addEventListener("change", label);
+  if (!btn) return;
+  btn.addEventListener("click", function(){
+    var next = darkNow() ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    try{ localStorage.setItem("cs5488_theme", next); }catch(e){}
+    label();
+  });
+})();
+</script>
 </body>
 </html>
