@@ -124,6 +124,7 @@ try{var t=localStorage.getItem("cs5488_theme");if(t==="dark"||t==="light")docume
 
   <footer>
     <p>CS5488 Big Data Algorithms and Tech</p>
+    <p class="visits"><span id="busuanzi_page_pv">…</span> views</p>
   </footer>
   </div>
 </div>
@@ -150,6 +151,20 @@ try{var t=localStorage.getItem("cs5488_theme");if(t==="dark"||t==="light")docume
     try{ localStorage.setItem("cs5488_theme", next); }catch(e){}
     label();
   });
+})();
+</script>
+<script>
+(function(){
+  var path = location.pathname.replace(/index\.html$/, "");
+  fetch("https://cdn.busuanzi.cc/api.php", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({url: location.origin + path, referrer: document.referrer || ""})
+  }).then(function(r){ return r.json(); }).then(function(data){
+    var n = data && data.busuanzi_page_pv;
+    var el = document.getElementById("busuanzi_page_pv");
+    if (el && /^[0-9]+$/.test(String(n))) el.textContent = n;
+  }).catch(function(){});
 })();
 </script>
 </body>

@@ -280,6 +280,7 @@ section p{margin:0;color:var(--ink)}
 
 footer{margin-top:3em;padding:15px 0;border-top:0;color:var(--muted);font-size:.8em;line-height:1.4}
 footer p{margin:0}
+footer .visits{margin-top:.35em}
 footer a{color:var(--muted);border-bottom:0}
 .toast{
   position:fixed;z-index:30;right:16px;bottom:16px;max-width:calc(100vw - 32px);
