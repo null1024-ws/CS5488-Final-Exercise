@@ -480,6 +480,7 @@ function updateHeader(){
 function updateBar(){
   const total = state.round.ids.length;
   const n = answeredCount();
+  document.getElementById("barRound").textContent = state.round.n;
   document.getElementById("doneCount").textContent = n;
   document.getElementById("roundTotal").textContent = total;
   document.getElementById("trackFill").style.width = (total ? n / total * 100 : 0) + "%";
