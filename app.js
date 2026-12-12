@@ -98,7 +98,7 @@ function pickIds(kind, size, scope){
   const pool = scopePool(scope);
   size = Math.min(size, pool.length);
   if (kind === "wrong"){
-    const wrongPool = pool.filter(q => state.stats[q.id] && state.stats[q.id].w > 0);
+    const wrongPool = pool.filter(stillMissed);
     wrongPool.sort((a, b) => (state.stats[b.id].w || 0) - (state.stats[a.id].w || 0));
     return wrongPool.slice(0, size).map(q => q.id);
   }
@@ -131,9 +131,33 @@ function resetProgress(){
   showToast("Started again from round 1");
 }
 
-function startRound(kind){
+function stillMissed(q){
+  const s = state.stats[q.id];
+  return !!(s && s.miss);
+}
+
+function repairMiss(){
+  Object.keys(state.stats).forEach(id => {
+    const s = state.stats[id];
+    if (typeof s.miss !== "boolean") s.miss = s.w > 0;
+  });
+  const r = state.round;
+  if (!r || !r.submitted) return;
+  r.ids.forEach(id => {
+    const q = byId(id);
+    if (q && state.stats[id]) state.stats[id].miss = !grade(q).ok;
+  });
+}
+
+function startRound(kind, advance){
+  if (kind === "wrong" && state.round && state.round.kind === "wrong" && !state.round.submitted) return;
   const ids = pickIds(kind || "new", state.size, state.scope);
-  const n = state.history.length + 1;
+  if (kind === "wrong" && !ids.length){
+    showToast("Nothing left to retry");
+    return;
+  }
+  const n = advance ? ((state.round && state.round.n) || 0) + 1
+                    : ((state.round && state.round.n) || 1);
   state.round = { n, ids, answers:{}, submitted:false, score:null, kind: kind || "new", scope: state.scope || "all" };
   save();
   document.getElementById("summary").classList.remove("show");
@@ -480,7 +504,6 @@ function updateHeader(){
 function updateBar(){
   const total = state.round.ids.length;
   const n = answeredCount();
-  document.getElementById("barRound").textContent = state.round.n;
   document.getElementById("doneCount").textContent = n;
   document.getElementById("roundTotal").textContent = total;
   document.getElementById("trackFill").style.width = (total ? n / total * 100 : 0) + "%";
@@ -512,6 +535,7 @@ function submit(){
     if (ok) score++;
     const s = state.stats[id] || (state.stats[id] = { r:0, w:0 });
     if (ok) s.r++; else s.w++;
+    s.miss = !ok;
   });
   r.score = score;
   state.history.push({ n: r.n, ids: r.ids.slice(), score, total: r.ids.length });
@@ -530,7 +554,7 @@ function submit(){
 }
 
 function syncWrong(){
-  const off = !scopePool(state.scope).some(q => state.stats[q.id] && state.stats[q.id].w > 0);
+  const off = !scopePool(state.scope).some(stillMissed);
   document.getElementById("wrongBtn").disabled = off;
   document.getElementById("againWrongBtn").disabled = off;
 }
@@ -698,9 +722,9 @@ function showToast(n, m){
 document.getElementById("submitBtn").addEventListener("click", submit);
 document.getElementById("resetBtn").addEventListener("click", resetProgress);
 document.getElementById("resetSummaryBtn").addEventListener("click", resetProgress);
-document.getElementById("nextBtn").addEventListener("click", () => startRound("new"));
-document.getElementById("wrongBtn").addEventListener("click", () => startRound("wrong"));
-document.getElementById("againWrongBtn").addEventListener("click", () => startRound("wrong"));
+document.getElementById("nextBtn").addEventListener("click", () => startRound("new", true));
+document.getElementById("wrongBtn").addEventListener("click", () => startRound("wrong", true));
+document.getElementById("againWrongBtn").addEventListener("click", () => startRound("wrong", true));
 document.querySelectorAll("#segSize button").forEach(b => {
   b.addEventListener("click", () => {
     const size = Number(b.dataset.size);
@@ -727,6 +751,7 @@ document.querySelectorAll("#segScope button").forEach(b => {
 
 document.getElementById("exCount").textContent = QUESTIONS.filter(q => !isLecture(q)).length;
 document.getElementById("lecCount").textContent = QUESTIONS.filter(isLecture).length;
+repairMiss();
 renderCoverage();
 if (!state.round) startRoundFirst();
 renderAll();
