@@ -290,6 +290,7 @@ body.bank #toQuiz{display:inline}
 section{margin:0 0 2.5em}
 section h2{margin:0 0 .75em;font-size:1.15em;font-weight:650}
 section p{margin:0;color:var(--ink)}
+.wrap section p{text-align:justify;text-justify:inter-word;hyphens:auto}
 
 footer{margin-top:3em;padding:15px 0;border-top:0;color:var(--muted);font-size:.8em;line-height:1.4}
 footer p{margin:0}
