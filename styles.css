@@ -1,5 +1,18 @@
-/* Serene (isunjn/serene): white page, system sans, blue underlined links.
-   A quiz, so grading still uses the theme's tip green and caution red. */
+/* Serene layout. Text is Allo (Josh Puckett, OFL): friendly variable, roundness fixed at 50. */
+@font-face{
+  font-family:"Allo";
+  src:url("fonts/AlloVariableFriendly.woff2") format("woff2");
+  font-weight:100 900;
+  font-style:normal;
+  font-display:swap;
+}
+@font-face{
+  font-family:"Allo";
+  src:url("fonts/Allo-Oblique.woff2") format("woff2");
+  font-weight:400;
+  font-style:italic;
+  font-display:swap;
+}
 :root{
   --bg:#fff;
   --ink:#2f3030;
@@ -14,7 +27,7 @@
   --bad:#a33333;
   --bad-soft:#f8dcdc;
   --pad:15px;
-  --sans:ui-sans-serif, system-ui, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --sans:"Allo", ui-sans-serif, system-ui, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
   --mono:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 :root[data-theme="dark"]{
