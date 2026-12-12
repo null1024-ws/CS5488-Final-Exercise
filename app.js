@@ -103,13 +103,8 @@ function pickIds(kind, size, scope){
     return wrongPool.slice(0, size).map(q => q.id);
   }
   const unseen = pool.filter(q => !state.stats[q.id]);
-  const base = unseen.length ? unseen : pool;
-  let picked = stratified(base, size);
-  if (picked.length < size){
-    const rest = shuffle(pool.filter(q => picked.indexOf(q) < 0));
-    picked = picked.concat(rest.slice(0, size - picked.length));
-  }
-  return picked.map(q => q.id);
+  if (unseen.length) return stratified(unseen, Math.min(size, unseen.length)).map(q => q.id);
+  return stratified(pool, size).map(q => q.id);
 }
 
 function resetProgress(){
